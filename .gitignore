@@ -1,0 +1,51 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build outputs
+dist
+.next
+build
+out
+*.tsbuildinfo
+
+# Environment variables - NEVER commit these
+.env
+.env.local
+.env.*.local
+
+# Prisma
+prisma/generated
+
+# Coverage
+coverage
+.nyc_output
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+*.swp
+*.swo
+
+# Turbo
+.turbo
+
+# Docker volumes (local dev data)
+pgdata
+redisdata
+
+# Logs
+*.log
+logs/
+
+# Keys (never commit)
+*.pem
+*.key
+*.p12
+*.pfx

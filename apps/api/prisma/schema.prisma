@@ -1,0 +1,438 @@
+// FireOS Prisma Schema
+// Datasource: PostgreSQL 16+
+// All models include audit timestamps. AuditEvent is append-only.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =============================================================================
+// ENUMS
+// =============================================================================
+
+enum UserRank {
+  FIREFIGHTER
+  ENGINEER
+  CAPTAIN
+  BATTALION_CHIEF
+  CHIEF
+}
+
+enum UserRole {
+  MEMBER
+  OFFICER
+  ADMIN
+  SYSTEM_ADMIN
+}
+
+enum ApparatusType {
+  ENGINE
+  TRUCK_LADDER
+  RESCUE
+  AMBULANCE
+  BATTALION
+  BRUSH
+  HAZMAT
+  OTHER
+}
+
+enum ApparatusStatus {
+  IN_SERVICE
+  OUT_OF_SERVICE
+  RESERVE
+  MAINTENANCE
+  DECOMMISSIONED
+}
+
+enum AssetType {
+  PPE
+  SCBA
+  HOSE
+  NOZZLE
+  POWER_TOOL
+  HAND_TOOL
+  MEDICAL_EQUIPMENT
+  COMMUNICATIONS
+  OTHER
+}
+
+enum AssetStatus {
+  IN_SERVICE
+  OUT_OF_SERVICE
+  MAINTENANCE
+  CONDEMNED
+  RETIRED
+}
+
+enum VoiceLogCategory {
+  APPARATUS_CHECK
+  MAINTENANCE_ISSUE
+  SHIFT_MEMO
+  SAFETY_CONCERN
+  INVENTORY_NOTE
+  GENERAL
+}
+
+enum Priority {
+  LOW
+  NORMAL
+  HIGH
+  CRITICAL
+}
+
+enum VoiceLogStatus {
+  PENDING
+  TRANSCRIBING
+  REVIEW
+  CONFIRMED
+  FAILED
+}
+
+enum ShiftStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum HandoverStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+// =============================================================================
+// MODELS
+// =============================================================================
+
+/// Fire station — the top-level tenant boundary.
+/// All data is scoped to a station. Users cannot access other stations' data.
+model Station {
+  id             String  @id @default(uuid()) @db.Uuid
+  name           String
+  stationNumber  String  @unique
+  address        String
+  city           String
+  state          String  @db.Char(2)
+  zipCode        String
+  /// NERIS Fire Department ID — assigned by NERIS when registered
+  nerisEntityId  String? @unique
+  timezone       String  @default("America/Los_Angeles")
+
+  // Relations
+  users      User[]
+  apparatus  Apparatus[]
+  shifts     Shift[]
+  assets     Asset[]
+  memos      Memo[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([stationNumber])
+}
+
+/// Platform user — firefighter, officer, admin, or system admin.
+/// Soft-deleted to preserve audit trail integrity.
+model User {
+  id              String    @id @default(uuid()) @db.Uuid
+  email           String    @unique
+  /// Argon2id hash — never store plaintext
+  passwordHash    String
+  firstName       String
+  lastName        String
+  badgeNumber     String?
+  rank            UserRank  @default(FIREFIGHTER)
+  role            UserRole  @default(MEMBER)
+  /// AES-256-GCM encrypted TOTP secret
+  mfaSecret       String?
+  mfaEnabled      Boolean   @default(false)
+  mfaVerifiedAt   DateTime?
+  stationId       String?   @db.Uuid
+  station         Station?  @relation(fields: [stationId], references: [id])
+  isActive        Boolean   @default(true)
+  lastLoginAt     DateTime?
+  /// Rolling counter for account lockout logic
+  failedLoginCount Int      @default(0)
+  lockedUntil     DateTime?
+
+  // Relations
+  voiceLogs        VoiceLog[]
+  shiftAssignments ShiftAssignment[]
+  signoffs         HandoverSignoff[]
+  auditEvents      AuditEvent[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([stationId])
+  @@index([email])
+  @@index([isActive])
+}
+
+/// Active user sessions — enables server-side token revocation.
+model Session {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  /// Argon2id hash of the refresh token — never store plaintext
+  tokenHash    String
+  userAgent    String?
+  ipAddress    String?
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  createdAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+/// Fire apparatus (engines, trucks, rescue vehicles, etc.)
+model Apparatus {
+  id              String          @id @default(uuid()) @db.Uuid
+  stationId       String          @db.Uuid
+  station         Station         @relation(fields: [stationId], references: [id])
+  /// Human-readable designator: "Engine 7", "Truck 3", "Medic 12"
+  unitDesignator  String
+  type            ApparatusType
+  make            String?
+  model           String?
+  year            Int?
+  vin             String?         @unique
+  status          ApparatusStatus @default(IN_SERVICE)
+  lastInspection  DateTime?
+  nextInspection  DateTime?
+  mileage         Int?
+  nerisApparatusId String?
+
+  // Relations
+  voiceLogs VoiceLog[]
+  assets    Asset[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([stationId])
+  @@index([status])
+  @@index([nextInspection])
+}
+
+/// Shift — a scheduled work period for a crew.
+model Shift {
+  id         String      @id @default(uuid()) @db.Uuid
+  stationId  String      @db.Uuid
+  station    Station     @relation(fields: [stationId], references: [id])
+  /// Common fire service labels: "A-Shift", "B-Shift", "C-Shift"
+  shiftLabel String
+  startTime  DateTime
+  endTime    DateTime?
+  status     ShiftStatus @default(ACTIVE)
+
+  // Relations
+  assignments ShiftAssignment[]
+  voiceLogs   VoiceLog[]
+  handover    Handover?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([stationId, startTime])
+  @@index([status])
+}
+
+/// Assignment of a user to a shift.
+model ShiftAssignment {
+  id      String @id @default(uuid()) @db.Uuid
+  shiftId String @db.Uuid
+  shift   Shift  @relation(fields: [shiftId], references: [id])
+  userId  String @db.Uuid
+  user    User   @relation(fields: [userId], references: [id])
+  /// e.g., "IC", "Driver", "Medic" — role during this specific shift
+  role    String?
+
+  createdAt DateTime @default(now())
+
+  @@unique([shiftId, userId])
+  @@index([userId])
+}
+
+/// Digital shift handover — replaces the whiteboard and verbal briefing.
+/// Incoming crew must sign off before taking command.
+model Handover {
+  id              String        @id @default(uuid()) @db.Uuid
+  outgoingShiftId String        @unique @db.Uuid
+  outgoingShift   Shift         @relation(fields: [outgoingShiftId], references: [id])
+  /// Auto-generated summary of shift voice logs and memos
+  summary         String        @db.Text
+  status          HandoverStatus @default(PENDING)
+  completedAt     DateTime?
+
+  // Relations
+  signoffs HandoverSignoff[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// Sign-off record for a single incoming crew member.
+model HandoverSignoff {
+  id           String   @id @default(uuid()) @db.Uuid
+  handoverId   String   @db.Uuid
+  handover     Handover @relation(fields: [handoverId], references: [id])
+  userId       String   @db.Uuid
+  user         User     @relation(fields: [userId], references: [id])
+  acknowledged Boolean  @default(false)
+  signedAt     DateTime?
+  notes        String?
+
+  createdAt DateTime @default(now())
+
+  @@unique([handoverId, userId])
+  @@index([handoverId])
+}
+
+/// Voice log — the core data capture unit.
+/// A firefighter narrates a maintenance note, apparatus check, or memo.
+/// Both raw (PHI possible) and redacted transcripts are stored.
+model VoiceLog {
+  id          String           @id @default(uuid()) @db.Uuid
+  userId      String           @db.Uuid
+  user        User             @relation(fields: [userId], references: [id])
+  stationId   String?          @db.Uuid
+  shiftId     String?          @db.Uuid
+  shift       Shift?           @relation(fields: [shiftId], references: [id])
+  apparatusId String?          @db.Uuid
+  apparatus   Apparatus?       @relation(fields: [apparatusId], references: [id])
+
+  // Audio storage
+  /// Encrypted path/key in object storage
+  audioStorageKey String?
+  audioDurationSec Float?
+  audioFormat      String?
+
+  // Transcription
+  /// Raw ASR output — may contain PHI; encrypted; ADMIN-only access
+  rawTranscript      String? @db.Text
+  /// PHI-redacted version — safe for general access
+  redactedTranscript String? @db.Text
+  phiDetected        Boolean @default(false)
+  /// ASR confidence score 0.0-1.0
+  confidence         Float?
+
+  // Classification
+  category VoiceLogCategory
+  priority Priority         @default(NORMAL)
+  status   VoiceLogStatus   @default(PENDING)
+
+  // Confirmation flow
+  confirmedByUser  Boolean   @default(false)
+  confirmedAt      DateTime?
+  /// User-corrected version of the transcript (if they edited it)
+  editedTranscript String?   @db.Text
+
+  // Timestamps
+  recordedAt  DateTime  @default(now())
+  processedAt DateTime?
+
+  // Extensible metadata (e.g., ASR provider, model version)
+  metadata Json?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([userId])
+  @@index([stationId])
+  @@index([shiftId])
+  @@index([category])
+  @@index([recordedAt])
+  @@index([status])
+}
+
+/// Asset — PPE, tools, or equipment tracked per NFPA standards.
+model Asset {
+  id            String      @id @default(uuid()) @db.Uuid
+  stationId     String      @db.Uuid
+  station       Station     @relation(fields: [stationId], references: [id])
+  apparatusId   String?     @db.Uuid
+  apparatus     Apparatus?  @relation(fields: [apparatusId], references: [id])
+  name          String
+  type          AssetType
+  serialNumber  String?
+  manufacturer  String?
+  modelNumber   String?
+  status        AssetStatus @default(IN_SERVICE)
+  purchaseDate  DateTime?
+  warrantyExpiry DateTime?
+  lastInspection DateTime?
+  nextInspection DateTime?
+  /// NFPA standard governing this asset (e.g., "NFPA 1851" for structural PPE)
+  nfpaStandard  String?
+  notes         String?     @db.Text
+
+  // NFPA 1851: 10-year maximum service life for structural PPE ensembles
+  manufactureDate DateTime?
+  retirementDate  DateTime?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([stationId])
+  @@index([type])
+  @@index([status])
+  @@index([nextInspection])
+}
+
+/// Station memo — pinnable, prioritized announcements visible on the dashboard.
+model Memo {
+  id        String   @id @default(uuid()) @db.Uuid
+  stationId String   @db.Uuid
+  station   Station  @relation(fields: [stationId], references: [id])
+  authorId  String   @db.Uuid
+  title     String
+  content   String   @db.Text
+  priority  Priority @default(NORMAL)
+  isPinned  Boolean  @default(false)
+  expiresAt DateTime?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@index([stationId, isPinned])
+  @@index([expiresAt])
+}
+
+/// Immutable audit trail — CJIS and HIPAA compliance record.
+/// Records every action performed by every actor.
+/// This table must NEVER be soft-deleted, hard-deleted, or updated.
+model AuditEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  actor      User?    @relation(fields: [actorId], references: [id])
+  /// Dot-notation action: "auth.login", "voicelog.create", "asset.delete"
+  action     String
+  /// Resource model name: "User", "VoiceLog", "Asset"
+  resource   String
+  resourceId String?  @db.Uuid
+  /// JSON diff of before/after values for mutations; context for other actions
+  details    Json?
+  ipAddress  String?
+  userAgent  String?
+  sessionId  String?  @db.Uuid
+  success    Boolean  @default(true)
+  timestamp  DateTime @default(now())
+
+  @@index([actorId])
+  @@index([resource, resourceId])
+  @@index([action])
+  @@index([timestamp])
+  @@index([success])
+}

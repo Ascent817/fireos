@@ -1,0 +1,19 @@
+{
+  "name": "@fireos/eslint-config",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./base.js",
+  "files": [
+    "base.js",
+    "nest.js",
+    "next.js"
+  ],
+  "dependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.20.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "eslint-config-prettier": "^10.0.1"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0"
+  }
+}

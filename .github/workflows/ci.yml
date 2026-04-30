@@ -1,0 +1,164 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+env:
+  NODE_VERSION: '22'
+  PNPM_VERSION: '9'
+
+jobs:
+  # ────────────────────────────────────────────────
+  # 1. Lint + Type Check (fast, no DB required)
+  # ────────────────────────────────────────────────
+  lint-typecheck:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type check
+        run: pnpm typecheck
+
+      - name: Format check
+        run: pnpm format:check
+
+  # ────────────────────────────────────────────────
+  # 2. Unit Tests
+  # ────────────────────────────────────────────────
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run unit tests
+        run: pnpm test
+        env:
+          NODE_ENV: test
+          DATABASE_URL: postgresql://test:test@localhost:5432/test
+          REDIS_URL: redis://localhost:6379
+          JWT_SECRET: test-secret-that-is-long-enough-for-testing
+          JWT_REFRESH_SECRET: test-refresh-secret-that-is-long-enough
+          ENCRYPTION_KEY: 0000000000000000000000000000000000000000000000000000000000000000
+          MFA_ISSUER: FireOS-Test
+
+  # ────────────────────────────────────────────────
+  # 3. Security Audit
+  # ────────────────────────────────────────────────
+  security:
+    name: Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: npm audit (high + critical only)
+        run: pnpm audit --audit-level=high
+
+  # ────────────────────────────────────────────────
+  # 4. Integration Tests (requires PostgreSQL)
+  # ────────────────────────────────────────────────
+  integration-tests:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: fireos_test
+          POSTGRES_PASSWORD: fireos_test
+          POSTGRES_DB: fireos_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 5
+        ports:
+          - 6379:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: pnpm --filter @fireos/api db:generate
+
+      - name: Run database migrations
+        run: pnpm --filter @fireos/api db:migrate:deploy
+        env:
+          DATABASE_URL: postgresql://fireos_test:fireos_test@localhost:5432/fireos_test
+
+      - name: Run integration tests
+        run: pnpm --filter @fireos/api test:e2e
+        env:
+          NODE_ENV: test
+          DATABASE_URL: postgresql://fireos_test:fireos_test@localhost:5432/fireos_test
+          REDIS_URL: redis://localhost:6379
+          JWT_SECRET: ci-jwt-secret-that-is-long-enough-32chars
+          JWT_REFRESH_SECRET: ci-jwt-refresh-secret-long-enough-32c
+          ENCRYPTION_KEY: 0000000000000000000000000000000000000000000000000000000000000000
+          MFA_ISSUER: FireOS-CI
+          CORS_ORIGINS: http://localhost:3000

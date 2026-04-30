@@ -1,0 +1,298 @@
+﻿Overview
+FireOS: The unified operating system for fire safety
+
+
+Problem: Fire stations rely on verbal communication and ad-hoc software systems to manage maintenance, procurement, and deliver critical information from shift to shift.
+
+
+Solution: An easy-to-use, cheap, and reliable platform that gives firefighters a place to store critical information and notes persistently and more effectively. The software will be open source, and commercialization will be achieved through paid cloud hosting and support. This contrasts our offering against big, bloated, and expensive alternatives. (Also comes with moral high ground for free) Our solution will also be voice native, so firefighters can continue to relay information and communicate as they always have.
+
+
+
+
+MVP Overview: Voice-Native Station OS
+Core Infrastructure
+* Open-Source Core: Publicly readable code repository for self-hosting.
+* CJIS/HIPAA Cloud: Managed hosting on AWS GovCloud for secure, audit-ready data storage .
+* Data Portability: One-click full database export in structured NERIS/JSON formats.
+User Interfaces
+* Mobile Voice Log: Hands-free dictation for apparatus checks, maintenance issues, and shift memos.
+* Noise Suppression: Integrated Voice Activity Detection (VAD) to filter diesel engine and siren frequencies.
+* Station Dashboard: Web-based "Single Source of Truth" for apparatus status, personnel certifications, and active memos.
+Operational Modules
+* NERIS Reporting: Native data schema for mandatory 2026 federal incident reporting.
+* Digital Handover: Searchable shift logs requiring incoming personnel sign-offs .
+* Asset Registry: Centralized tracking for PPE (NFPA 1851), small tools, and apparatus.
+Marketplace Integration
+* Failure-to-Fix Bridge: "Order Repair/Replacement" button automatically triggered by defects logged via voice.
+* Vendor Portal: Lightweight interface for local independent mechanics and equipment dealers.
+* Cooperative Pricing: Integrated access to pre-negotiated Sourcewell or NPP contract rates .
+Success Metrics
+* Administrative Speed: 65% reduction in after-call documentation time .
+* Audit Readiness: 100% compliance with ISO and state record-keeping standards.
+
+
+Competitors
+* First Due
+* Fleet.io
+* PSTRAX
+* Responserack
+* ImageTrend
+Market Research
+Market Intelligence Report: The Evolution of Open-Source, Voice-Native Station Management Systems in the Global Fire Service
+The global fire service is currently traversing a critical juncture in its technological evolution, transitioning from legacy, paper-based administrative traditions toward integrated, cloud-native operational frameworks. This shift is not merely a preference for modernization but a response to increasingly stringent regulatory demands, such as the mandatory transition to the National Emergency Response Information System (NERIS) by 2026. The current market landscape is characterized by a significant "digital divide" between large metropolitan agencies with robust procurement budgets and small-to-medium enterprises (SMEs) that struggle with the high cost and complexity of available software solutions. For these underserved agencies, the reliance on verbal communication and ad-hoc systems for maintenance, procurement, and shift-to-shift information transfer creates substantial operational risks, ranging from equipment failure to compliance gaps. The proposed solution—an open-source, voice-native platform—addresses these specific friction points by leveraging transparency, cost-effectiveness, and natural human interaction to bridge the communication gap in high-stress environments.
+Market Research and Economic Landscape
+The global fire department software market reached a valuation of approximately USD 1.08 billion in 2024 and is projected to expand to nearly USD 3 billion by 2033, representing a compound annual growth rate (CAGR) of 12%. This robust growth is underpinned by several concurrent drivers, including the rise in data-driven decision-making, increasing investments in smart city infrastructure, and the necessity of real-time resource tracking during complex emergency responses.
+Global Fire Department Software Market Projections
+Metric
+	2024 Baseline
+	2025 Projection
+	2034 Forecast
+	CAGR
+	Global Market Size (USD)
+	180.79 Million*
+	195.25 Million*
+	390.31 Million*
+	8%
+	Global Market Size (Alternative Model)
+	1.08 Billion
+	1.2 Billion
+	3.77 Billion (2035)
+	12%
+	Cloud-Based Segment Share
+	62%
+	65%
+	75% (est.)
+	N/A
+	Subscription / SaaS Share
+	61%
+	63%
+	70% (est.)
+	N/A
+	*Note: Market size variance between sources reflects differences in including core CAD/RMS vs. specialized station management tools.
+The United States represents the dominant geographic segment, holding approximately 35% of the total market share, driven by high digital adoption rates and a complex regulatory environment. Within this market, the large enterprise segment—comprised of major municipal agencies—currently holds 68% of the total market value. However, the SME segment, which includes small and volunteer fire departments, is expected to grow at a faster CAGR as these agencies seek affordable, modular solutions to replace outdated manual processes.
+Despite this growth, cost remains the most significant barrier to adoption. Approximately 49% of fire departments report that high implementation costs hinder their transition to advanced software solutions. This is compounded by the fact that nearly 38% of small and mid-sized agencies face budget constraints that specifically restrict full-scale deployment of digital systems. The market is therefore prime for a "disruptive entrant" that utilizes an open-source model to lower the initial cost of entry while providing the reliability and support required for public safety operations.
+The Persistence of the Communication Gap
+The core problem identified by the proposed solution—the reliance on verbal and ad-hoc communication—is a systemic issue within fire service culture. Verbal reports remain the most common form of internal communication, yet they are the most susceptible to degradation over time. When critical information regarding apparatus maintenance, tool availability, or shift-level memos is not recorded persistently, it creates "information silos" that jeopardize safety.
+The transition from shift to shift is a particularly vulnerable moment. Paper shift logs and whiteboards are easily overlooked and difficult to track for audit purposes. Research indicates that incomplete or inaccurate incident and maintenance reports are the leading cause of compliance failures during state audits. Furthermore, the lack of centralized visibility means that leaders often struggle to identify recurring equipment failures or track the true lifecycle costs of their assets.
+Operational Impact of Fragmented Systems
+Challenge Area
+	Impact of Manual/Ad-Hoc Systems
+	Proposed Digital Solution Benefit
+	Shift Handover
+	Critical notes lost or forgotten; duplicate maintenance requests
+	Persistent, searchable log with mandatory sign-offs
+	Asset Maintenance
+	Missed inspections; out-of-service apparatus
+	Automated alerts; "single source of truth" for readiness
+	Compliance
+	Gaps in certification tracking; rejection of NFIRS reports
+	Real-time validation; automated reporting workflows
+	Procurement
+	Fragmented inventory; waste and shortages
+	Usage trend analysis; automated restock alerts
+	In this context, a platform that provides a "centralized digital filing cabinet" is not just a productivity tool but a safety intervention. By digitizing the station logbook and requiring shift sign-offs, agencies can ensure that every member is aware of equipment updates and organizational news, reducing the likelihood of errors when conditions become chaotic.
+Competitive Analysis: The Incumbent Landscape
+The fire department software market is currently dominated by a handful of "legacy giants" and a few "modern innovators." While these systems are comprehensive, they often suffer from being "bloated" and "expensive," particularly for smaller agencies.
+Competitive Benchmarking of Major Players
+Vendor
+	Platform Type
+	Core Strength
+	Primary Weakness
+	FIREHOUSE Software
+	Legacy RMS
+	24% adoption; deep integration
+	Dated UI; steep learning curve
+	ImageTrend Elite
+	Cloud RMS/ePCR
+	Automated NFIRS; advanced analytics
+	Complex setup; high enterprise pricing
+	ESO Fire RMS
+	Integrated Suite
+	Asset and inventory management
+	Requires extensive vendor-assisted setup
+	First Due
+	Cloud-Native
+	Real-time response and pre-planning
+	Non-OSS; contact-only pricing
+	Station Boss
+	All-in-One
+	SME focus; modular pricing
+	Proprietary; limited voice integration
+	Many of these incumbents focus heavily on the "Suppression + Prevention" workflow, tying pre-plans to inspections. While this is valuable, it often leaves the daily "station management" tasks—the mundane maintenance and shift handovers—as secondary considerations. Legacy systems like FIREHOUSE and Tyler Technologies New World are often criticized for their "dated" interfaces and high initial learning curves. This creates a specific gap for a "User-Friendly, Open-Source" platform that prioritizes intuitive interaction over feature bloat.
+The competitive advantage of the proposed open-source model lies in its "transparency" and "digital autonomy". Public sector organizations are increasingly wary of "vendor lock-in," where a single provider controls all data and charges exorbitant fees for migration or integration. An open-source core allows agencies to maintain control over their infrastructure while benefiting from a community-driven development cycle.
+Technical Feasibility: The Voice-Native Paradigm
+The "voice-native" aspect of the proposed solution is its most ambitious and potentially its most valuable feature. In the fire service, "hands-free" operation is a necessity, as firefighters are often operating tools, climbing ladders, or wearing Personal Protective Equipment (PPE) that makes tactile interaction difficult. However, the fire station and the fireground are high-noise environments that present unique challenges for Automatic Speech Recognition (ASR).
+Acoustic Challenges in Fire Service Environments
+Sound levels in industrial and fire station environments can be extremely high. Research shows that ASR performance is heavily dependent on the Sound Pressure Level (SPL) of ambient noise. In environments with noise levels between 81 dB and 84 dB, approximately 90% of speech commands may fail to be received. Furthermore, "environmental noise"—both physical and sociological—can interfere with the accuracy of digital log entries.
+To solve these issues, the software must integrate advanced signal processing and noise suppression technology. Motorola’s "Noise Shield" software, for example, uses algorithms in a digital signal processor to filter voice from background noise in less than one second, a significant improvement over standard vocoders.
+Noise Type
+	Challenge for ASR
+	Technical Mitigation
+	Station Ambience
+	Sirens, diesel idling, air handlers
+	Spectral subtraction; Voice Activity Detection (VAD)
+	SCBA/Masks
+	Garbled speech; breathing noise
+	AI-driven noise-canceling boom microphones
+	Industrial/Operative
+	Two-handed work; high SPL
+	Lip-reading fusion; MS-TCN temporal encoding
+	Current ASR research indicates that integrating "lip-reading" or visual lip motion data can achieve a 10.1% reduction in Word Error Rate (WER) compared to speech recognition alone in extremely noisy (-15 dB SNR) environments. While perhaps beyond the initial scope of a "station management" tool, these advancements highlight the trajectory of voice technology in public safety. For the immediate solution, a "voice-native" logbook would likely rely on a mobile-first platform where firefighters narrate scene notes or maintenance issues, which the system then automatically maps into structured NERIS or maintenance fields.
+Gap Analysis: Identifying the "White Space"
+The primary gaps in the current market can be categorized into three domains: affordability for SMEs, transparency in data ownership, and ergonomic input methods.
+1. The SME Affordability Gap
+While 60% of fire departments are moving to the cloud, nearly half of all agencies are still held back by cost. Small and volunteer departments often find that the "Minimum Entry Price" for comprehensive RMS systems is prohibitive. There is an unsatisfied need for a "freemium" or "open-core" model where the software is free to use on-premise, with departments only paying for cloud hosting and enterprise support.
+2. The Persistence of "Administrative Friction"
+Current systems often require firefighters to sit down at a desktop terminal to complete reports long after the incident has ended. This "administrative burden" leads to inaccuracies as details are forgotten. A voice-native system that allows for "point-of-capture" narration—where a firefighter narrates a truck check while actually standing at the truck—is a massive leap forward in ergonomic efficiency.
+3. Regulatory Integration (The NERIS Pivot)
+The transition to NERIS by January 2026 is a mandatory change for every department in the United States. Many legacy vendors are struggling to update their data schemas to match the new NERIS requirements. A new, lightweight platform that is "NERIS-native" from day one could capture a significant portion of the market that is currently "NERIS-unready".
+4. Open Source for Public Good
+Most public safety software is proprietary. This limits the ability for departments to share "pre-plan" templates or custom "checklists" across agencies. An open-source model facilitates "inter-agency collaboration," allowing a small department in one state to benefit from a maintenance workflow developed by a larger department elsewhere.
+Business Model: Open Source as a Strategic Advantage
+The proposal to commercialize through paid cloud hosting and support is a proven model in the enterprise sector (e.g., Red Hat, Rocket.Chat). In the public sector, this model addresses several key procurement goals: maximizing the value of technology investments, increasing competition, and enhancing security through transparency.
+The Open-Source Commercialization Strategy
+* Open-First Posture: Aligning with government mandates (like GSA IT Order 2160.1) that require custom code to be developed in publically-readable repositories.
+* Digital Sovereignty: Providing agencies with full ownership over their data, removing the risk of "vendor lock-in" and unauthorized dissemination of information.
+* Cloud Scaling: Small departments can use the free version on local hardware, while larger municipalities pay for a managed "FirstNet-ready" cloud environment that handles all security and backups.
+* Support and Compliance: The revenue model focuses on "audit-readiness." Departments pay for the guarantee that their records will survive a CJIS or state audit.
+This approach also provides a "moral high ground" that resonates with the public service mission of the fire department. By reducing the total cost of ownership and increasing transparency, the software aligns with the Biden-Harris administration’s commitment to securing the open-source ecosystem as part of national critical infrastructure.
+Compliance and Regulatory Architecture
+Developing for the fire service requires meeting the most stringent security standards in the government sector. Specifically, the software must be compliant with the FBI’s Criminal Justice Information Services (CJIS) Security Policy and the Health Insurance Portability and Accountability Act (HIPAA).
+CJIS Security Policy (v5.9.5) Requirements
+CJIS compliance is not optional for systems that handle incident histories or biographic identifiers. Any cloud-hosted version of the software must adhere to several "non-negotiable" controls:
+Control Area
+	Requirement for Cloud Platform
+	Proposed Technical Solution
+	Encryption
+	FIPS 140-2/3 validated modules for data at rest and in transit
+	Use of AES-256 and TLS 1.2+ protocols
+	Key Control
+	Agency must retain control over cryptographic keys
+	Client-side encryption or Hardware Security Modules (HSM)
+	Authentication
+	Multi-factor authentication (MFA) at AAL2 for all users
+	Integrated biometric or FIDO2-compliant MFA
+	Infrastructure
+	Servers must be hosted exclusively in the United States
+	Use of AWS GovCloud or Azure Government regions
+	Personnel
+	Background checks and training for vendor staff
+	CJIS-vetted support team with annual training
+	HIPAA Compliance in the Fire Service
+Because EMS and fire operations share personnel and equipment, fire departments generally cannot isolate a separate "health care component" and must apply HIPAA compliance across the entire workforce. The software must support the "Minimum Necessary Rule," ensuring that operational radio traffic or station logs do not include unnecessary clinical details or patient identifiers. For a voice-native system, this requires "Privacy-by-Design," where voice recordings are transcribed, searched for PHI (Protected Health Information), and redacted or secured accordingly.
+Procurement: Navigating the Sales Cycle
+The traditional software procurement process in local government is a "months-long cycle" of RFPs, legal reviews, and evaluations. For a startup, this can be a fatal delay. However, two strategic pathways can accelerate adoption.
+1. The Cooperative Contract "Piggyback"
+Cooperative purchasing (e.g., through NASPO ValuePoint, Sourcewell, or NPP) allows multiple organizations to combine their buying power. Instead of running separate RFPs, fire departments can "piggyback" on a contract that has already been competitively bid by a lead agency. This reduces procurement time from months to days.
+2. Grant-Funded Deployment
+Federal and state grants (such as AFG or SAFER) are frequently available to help departments upgrade their communications and reporting systems. Providing departments with "Grant-Ready" documentation and narratives that align with NFPA standards can significantly lower the barrier to a paid subscription.
+Idea Evaluation: 86/100
+The idea as stands is exceptionally strong, particularly regarding its timing and its focus on a specific, high-friction ergonomic problem (verbal/ad-hoc comms).
+Evaluation Breakdown
+* Market Fit (95/100): The 2026 NERIS deadline is a massive regulatory "forcing function." Every department needs a new reporting solution, and a lightweight, cost-effective option will be highly attractive to the 32% of the market that are SMEs.
+* Technical Innovation (90/100): Voice-native interaction at the "station level" (rather than just dispatch) is a relatively untapped niche. It solves the "hands-on" conflict that firefighters face daily.
+* Business Model (75/100): Open-source in public safety is a "double-edged sword." While it offers transparency, it also requires high initial capital to achieve CJIS/HIPAA certification and overcome the "nobody gets fired for buying Tyler Technologies" mindset.
+* Execution Difficulty (85/100): ASR in a fire bay with diesel engines and sirens is a non-trivial engineering challenge. Success will depend on the ability to integrate specialized noise-shielding algorithms.
+Strategic Suggestions for Improvement
+To move from a "strong idea" to a "market leader," the following strategic improvements are recommended:
+1. Adopt an "API-First, NERIS-Native" Architecture
+Rather than building another monolithic RMS, the platform should be designed as a "Headless CMS" for fire data. By providing an open API that conforms perfectly to the NERIS framework , the software can act as a lightweight data collection "skin" that can sit on top of legacy systems or work as a standalone tool. This allows departments to adopt the "Voice Logbook" without having to rip and replace their entire CAD system.
+2. Integrate "Edge" Voice Processing and Audio Buffering
+In emergency services, cloud latency is a risk. The software should utilize "Edge" processing for voice-to-text to ensure it works in areas with poor connectivity (like apparatus bays or remote wildland areas). Implementing a "Buffer and Sync" model allows firefighters to dictate maintenance notes offline; the system then processes and uploads them once a FirstNet or Wi-Fi connection is re-established.
+3. Implement "Visual Confirmation" Feedback Loops
+Given the ASR challenges in noisy environments , the UI should focus on "Closed-Loop Communication." When a firefighter narrations a maintenance note (e.g., "Chain saw 1 needs blade sharpening"), the system should provide immediate visual or auditory confirmation (e.g., "Logged: Chainsaw 1, sharpening required. Correct?"). This prevents the "garbled text" issues found in early ASR studies.
+4. Commercialize "Compliance-as-a-Service" (ISO/Audit Readiness)
+The revenue model should go beyond hosting. The paid tier should offer "One-Click Audit Reports" for ISO (Insurance Services Office) evaluations. Fire chiefs care about their department's ISO rating because it affects local insurance premiums. If the software can automatically prove that every piece of PPE was inspected per NFPA 1851 and every pump test was completed on time, it becomes an "Insurance Asset" rather than just an "IT Expense".
+5. Foster an "Open Source Pre-Plan" Community
+The biggest strength of open source is the community. The platform should host a shared "Marketplace" (free) where departments can share digital checklists for specific truck brands, hazmat pre-plans for common industrial buildings, and SOP (Standard Operating Procedure) templates. This creates a network effect: as more departments join, the "Intellectual Capital" of the platform grows, making it the default repository for fire service knowledge.
+Final Synthesis and Future Outlook
+The fire service is entering an era of "Public Digital Infrastructure," where the data collected at the station level is just as important as the response time on the fireground. The reliance on verbal communication is a relic of an era when data was a burden; in the NERIS era, data is the lifeblood of funding and safety.
+A voice-native, open-source platform that respects the traditions of the fire service while embracing the transparency of modern software architecture represents the most viable path for modernizing the SME segment of the market. By solving the ergonomic problem of "Point-of-Capture" data entry and the economic problem of vendor lock-in, this solution has the potential to redefine the relationship between firefighters and their technology. The strategic window for this transition is the next 18 months—the period leading up to the mandatory NERIS transition—making this the optimal time for development and deployment in the global fire department software space.
+The ultimate success of the platform will not be measured by the complexity of its features, but by the "Intelligibility" of its interface and its ability to turn the "verbal graveyard" of shift handovers into a persistent, actionable, and life-saving record. By focusing on the daily "administrative friction" of maintenance and procurement, the software moves from being a regulatory requirement to an operational necessity. In a field where seconds save lives, a software system that gets the firefighter out of the office and back on the apparatus—without losing the critical data that keeps them safe—is the true "moral high ground" of public safety innovation.
+
+
+NYT Article
+Private Equity Finds a New Source of Profit: Volunteer Fire Departments
+Rural departments have long relied on cheap software solutions to keep their operations running. But fire chiefs report sharp price increases as investors have entered the market.
+Listen to this article · 11:17 min Learn more
+With industry upheaval, volunteer fire departments are losing access to software tools and scrambling to find affordable alternatives.
+Credit...
+M. Scott Brauer for The New York Times
+ Mike Baker 
+By Mike Baker
+Dec. 14, 2025
+The Norfolk Volunteer Fire Department operates on an annual budget of $132,000, barely enough to sustain its aging rigs, train unpaid crews and keep the lights on at the station in the hills of northern Connecticut.
+Not long ago, it faced a different kind of emergency: The software system it relied on to track detailed incident information was no longer going to be usable. A company backed by private equity investors, ESO Solutions, had acquired the platform and planned to shut it down. The alternative software it was offering would raise the community’s costs from $795 per year to more than $5,000.
+Urgently looking for an alternative, the department found a cheaper system, but then ESO bought up the other brand. It left the department in a bind. “We don’t have a big tax base,” said Matthew Ludwig, an assistant fire chief in Norfolk. “We have to watch our pennies.”
+Much of the software used by firefighters and other emergency responders was initially created by people who worked in those fields and felt a calling to keep prices affordable. But now fire chiefs around the country are scrambling to manage shrinking options and soaring costs as corporations flush with cash from Wall Street have raced to dominate the market.
+Volunteer fire departments, which make up 85 percent of the roughly 30,000 departments in the country, have been particularly strained.
+ESO, backed by the private equity firm Vista Equity Partners, is one of many companies aggressively investing in public safety systems, where tax dollars provide a steady source of revenue. Some of the companies have come to dominate the supply of fire engines, emergency radios and fire retardant, among other vital products — with fire and police agencies objecting to the sharply rising costs.
+Image
+
+
+ESO, backed by the private equity firm Vista Equity Partners, is one of a number of companies that dominate the market for critical public safety infrastructure across the county.
+Credit...
+Callaghan O'Hare for The New York Times
+Eric Beck, the chief executive officer at ESO, who once worked as a volunteer firefighter himself, said the company had acquired several software businesses that were on an unsustainable footing and needed investments or pricing adjustments to make them viable into the future.
+“If you aren’t on a sustainable path, you can’t reinvest, you can’t ensure compliance, you can’t ensure innovation,” he said.
+ESO is presently serving about 20,000 of the 30,000 fire departments in the country, company officials said, and some of the departments it does not supply do not use software at all. The two other leading software suppliers in the industry — ImageTrend and First Due — are also funded by private equity.
+The three brands have been pushing to win contracts to facilitate not only basic fire department data but also fire station scheduling, inventory tracking, hydrant management, inspections and medical information on people treated for injuries. Linking these software streams, company officials say, could give departments the ability to analyze coordinated data all the way from the initial 911 call to dispatch to on-scene treatment and finally hospital admission.
+Image
+
+
+An ESO booth at the International Association of Fire Chiefs conference in Irving, Texas, this month.
+Credit...
+Mike Baker/The New York Times
+This week, the three leading software brands were among the most prominent sponsors of a technology convention in Texas hosted by the International Association of Fire Chiefs. At colorful booths around the main ballroom and in presentations, company representatives showed off their software capabilities and pitched chiefs on how the latest technology could make their lives easier.
+Some fire departments have welcomed the modernization. Others have been wary of the rapidly mounting costs, and during the conference, they commiserated about the high prices.
+“Don’t be afraid to push back,” Mark Niemeyer, the head of the Western Fire Chiefs Association, advised a group of fire chiefs.
+A Spending Spree
+Founded in 2004, ESO provides a range of software for fire departments, hospitals and emergency medical services.
+In 2016, new backing from the private equity firm Accel-KKR helped the company finance an acquisition spree. It scooped up trauma data vendors such as Digital Innovation, Clinical Data Management and Lancet Technology. It also acquired Station Check, which helped fire departments track their equipment; eCore, which helped departments manage firefighter schedules; and FIREHOUSE Software, a brand used by some 11,000 departments — including Norfolk — to manage everything from incident tracking to fire truck maintenance records.
+Then, in 2021, another private equity firm, Vista Equity Partners, invested in ESO. Vista had long been focused on developing software companies, including through acquisitions that could expand a company’s market share. With some $100 billion in assets under management, it is one of the largest private equity firms in the world, helmed by Robert F. Smith, a billionaire who a few years ago agreed to a $139 million settlement with the federal government in what was one of the largest tax evasion cases in the country’s history.
+Editors’ Picks
+A Winter Dinner Menu That Brings the Sunshine
+The Food Stories That Consumed Us in 2025
+This Restaurant Gem Is the Answer to Our Fast Casual Fatigue
+With the support of Vista, ESO’s acquisitions continued, including perhaps the most important brand for volunteer fire departments: Emergency Reporting, which was serving some 7,500 fire and E.M.S. agencies in North America, including Norfolk.
+Image
+
+
+Adrian Mintz, a co-founder of the Emergency Reporting software system, which was eventually sold to ESO.
+Credit...
+M. Scott Brauer for The New York Times
+Adrian Mintz, one of the co-founders of Emergency Reporting, was a longtime firefighter and emergency medical technician. When he started the business, he said, departments needed better tools to report incident data to the federal government; he said his company could fill that need while keeping costs down for agencies with tight budgets.
+“We were all aware that volunteer organizations were not going to have a lot of money to spend,” said Mr. Mintz, who still serves at a volunteer fire department in Skagit County, Wash. “We deliberately kept prices down.”
+The company’s software suite expanded over the years to include tools to manage fire hydrants, maintain equipment, and assist with staff training and scheduling. Mr. Mintz and his partner brought in a venture capital firm to invest in the company in 2019, leaving them with a minority stake. The venture firm later sold the company to ESO.
+After the acquisition, ESO decided to shut down Emergency Reporting.
+“We said, ‘What’s the best go-forward platform?’” said Mr. Beck, the ESO chief. “Because we can’t invest in multiple platforms and sustain the rate of innovation.”
+Image
+
+
+Mr. Mintz using the Emergency Reporting software.
+Credit...
+M. Scott Brauer for The New York Times
+Mr. Beck said it was also clear that Emergency Reporting was not on a sustainable course, although Mr. Mintz said the company had invested in substantial updates to the software.
+“To say the company was unable to keep it running or upgrade it, I would not agree with that statement at all,”  Mr. Mintz said.
+‘A Black Eye’
+Greg Whited, the chief of the Mesilla Fire Department, a mainly volunteer agency in New Mexico, said he was assured at the time of the Emergency Reporting acquisition that ESO did not plan to kill the product. His department had put a lot of time and energy in making the software a central part of its work, he said.
+But he said that it eventually became clear that ESO was not going to sustain the product. The federal government is poised to transition in the next few weeks from a data reporting standard known as the National Fire Incident Reporting System (NFIRS) to a new system known as the National Emergency Response Information System (NERIS). As the shift was in the planning stages, ESO began telling customers that it would not make Emergency Reporting software compatible with the new standard.
+That left Mr. Whited feeling mistreated. He began hunting for an alternative, and the department ultimately decided to purchase software from First Due, a company backed by another private equity firm, JMI Equity. In the process, the Mesilla department’s costs rose from about $4,000 a year to $12,000 a year, although Mr. Whited said the new software has more tools.
+Mr. Whited said he refused to consider ESO as an option. He compared the company’s treatment of the fire department to an abusive relationship.
+“I’m not going to come back with sunglasses on, covering a black eye,” he said. “You’ve taken advantage of my department. I’m not using you as a vendor unless you are the last one.”
+ESO officials said the company would not comment on specific contracts but noted that the old software programs did not have the modern technology and robust infrastructure available in its current system.
+In Goshen, N.Y., an assistant fire chief, Danny Graham, was initially open to continuing with ESO. His priority was finding a way to seamlessly migrate the department’s historical data and protocols from Emergency Reporting to the new system.
+But he said he was told that ESO could port over only some of the department’s data, not all of it.
+There was a different problem with another software contract the county had. Officials there had spent more than $100,000 on equipment to implement a communications tool known as ROVER that helped fire agencies notify responders of an incident and track who was responding. ESO had acquired ROVER and said it was shutting down the platform.
+The emergency services department had to turn to a new vendor — one that has a strategic partnership with ESO. The costs went up, Mr. Graham said.
+Managing Budgets
+Geoffrey Giordano, a longtime manager at the Stevenson Volunteer Fire Company in Monroe, Conn., built the ROVER platform, starting more than two decades ago. He was among those who initially complained when he saw the cost for ESO’s fire software. He was eventually able to negotiate a price that was only double the department’s previous cost.
+He said the escalating prices could drive some departments back to using paper records. But he also conceded that he was too slow to raise prices at ROVER over the years. Costs do go up, he said, and while some of the prices he was quoted for new software seemed excessive, others did not, including his final deal with ESO.
+“Would I like it to be less? Sure,” he said. “Do I feel like I’m being gouged? No.”
+In Norfolk, the question of how to sustain operations in an era of generally rising costs is a constant worry. This year, the maintenance budget jumped $5,000 because a truck needed a new set of tires. Yet the department has limited funding, forcing it to turn to silent auctions and karaoke fund-raisers to help sustain operations.
+The problem with ESO’s software proposal, Mr. Ludwig said, was not just the higher cost for the new product. When the department made the decision to drop ESO and asked the company for a copy of Norfolk’s own computer records to begin migrating to an alternative system, Mr. Ludwig was told that if the department wanted the data before the ESO contract came to an end, it would cost $1,200.
+The department switched anyway, to a smaller company, Alpine Software, that is charging it $2,200 a year, less than half of the initial ESO quote. By Mr. Ludwig’s calculation, it was worth it.
+
+
+Tab 5

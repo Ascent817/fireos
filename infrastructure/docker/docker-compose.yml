@@ -1,0 +1,47 @@
+version: '3.9'
+
+# FireOS local development stack
+# Starts PostgreSQL and Redis. The API and web apps run via `pnpm dev` for hot-reload.
+# For a full containerized stack, see docker-compose.full.yml (coming in Phase 2).
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: fireos-db
+    restart: unless-stopped
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: fireos
+      POSTGRES_PASSWORD: fireos_dev
+      POSTGRES_DB: fireos
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U fireos -d fireos']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    container_name: fireos-redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    command: redis-server --requirepass fireos_dev --appendonly yes
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', '-a', 'fireos_dev', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:
+    driver: local
+  redisdata:
+    driver: local
