@@ -12,6 +12,7 @@ import { AssetsModule } from './modules/assets/assets.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { PrismaModule } from './config/prisma.module';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
+import { RolesGuard } from './common/guards/roles.guard';
 import { AuditInterceptor } from './common/interceptors/audit.interceptor';
 
 @Module({
@@ -49,6 +50,11 @@ import { AuditInterceptor } from './common/interceptors/audit.interceptor';
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
+    },
+    // RBAC guard — enforces @Roles() decorators on all controllers
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard,
     },
     // Audit interceptor applied globally — every controller action is logged
     {
