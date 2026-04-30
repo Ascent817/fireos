@@ -64,7 +64,12 @@ export class HttpExceptionFilter implements ExceptionFilter {
     }
 
     const errorResponse: ApiErrorResponse = {
-      error: { code, message, details },
+      error: {
+        code,
+        message,
+        // exactOptionalPropertyTypes: only include `details` key when value is defined
+        ...(details !== undefined && { details }),
+      },
       meta: { timestamp: new Date().toISOString() },
     };
 

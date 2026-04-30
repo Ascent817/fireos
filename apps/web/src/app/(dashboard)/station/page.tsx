@@ -65,8 +65,10 @@ export default async function StationPage() {
                 </dd>
               </div>
               <div className="flex justify-between text-sm">
-                <dt className="text-gray-500">Pending Handovers</dt>
-                <dd className="font-medium text-gray-900">{dashboard.pendingHandoverCount}</dd>
+                <dt className="text-gray-500">Current Shift</dt>
+                <dd className="font-medium text-gray-900">
+                  {dashboard.currentShiftId ? 'Active' : 'None'}
+                </dd>
               </div>
             </dl>
           </div>

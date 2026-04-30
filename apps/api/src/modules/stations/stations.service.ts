@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../config/prisma.service';
-import { ApparatusStatus } from '@fireos/shared-types';
+import { ApparatusStatus, AssetStatus } from '@fireos/shared-types';
 
 @Injectable()
 export class StationsService {
@@ -44,7 +44,7 @@ export class StationsService {
           where: {
             stationId,
             deletedAt: null,
-            status: { in: [ApparatusStatus.IN_SERVICE, ApparatusStatus.RESERVE] },
+            status: { in: [AssetStatus.IN_SERVICE] },
             nextInspection: { lte: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) }, // due within 30 days
           },
         }),

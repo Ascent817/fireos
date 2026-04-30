@@ -42,6 +42,9 @@ export const PHI_REDACTION_TOKENS = {
 /** NFPA 1851: Maximum service life for structural firefighting ensemble */
 export const PPE_MAX_SERVICE_LIFE_YEARS = 10;
 
+/** Default MFA issuer name shown in authenticator apps */
+export const MFA_ISSUER = 'FireOS';
+
 /** Default pagination page size */
 export const DEFAULT_PAGE_SIZE = 25;
 

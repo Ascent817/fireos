@@ -70,13 +70,21 @@ export class AssetsController {
   @ApiOperation({ summary: 'Register a new asset' })
   @AuditAction('asset.create', 'Asset')
   create(@Body() dto: CreateAssetDto, @CurrentUser() user: JwtPayload) {
+    // Only include date fields when they have values — avoids exactOptionalPropertyTypes issues
     return this.assetsService.create(user.stationId!, {
-      ...dto,
-      purchaseDate: dto.purchaseDate ? new Date(dto.purchaseDate) : undefined,
-      warrantyExpiry: dto.warrantyExpiry ? new Date(dto.warrantyExpiry) : undefined,
-      lastInspection: dto.lastInspection ? new Date(dto.lastInspection) : undefined,
-      nextInspection: dto.nextInspection ? new Date(dto.nextInspection) : undefined,
-      manufactureDate: dto.manufactureDate ? new Date(dto.manufactureDate) : undefined,
+      name: dto.name,
+      type: dto.type,
+      ...(dto.serialNumber !== undefined && { serialNumber: dto.serialNumber }),
+      ...(dto.manufacturer !== undefined && { manufacturer: dto.manufacturer }),
+      ...(dto.modelNumber !== undefined && { modelNumber: dto.modelNumber }),
+      ...(dto.apparatusId !== undefined && { apparatusId: dto.apparatusId }),
+      ...(dto.nfpaStandard !== undefined && { nfpaStandard: dto.nfpaStandard }),
+      ...(dto.notes !== undefined && { notes: dto.notes }),
+      ...(dto.purchaseDate && { purchaseDate: new Date(dto.purchaseDate) }),
+      ...(dto.warrantyExpiry && { warrantyExpiry: new Date(dto.warrantyExpiry) }),
+      ...(dto.lastInspection && { lastInspection: new Date(dto.lastInspection) }),
+      ...(dto.nextInspection && { nextInspection: new Date(dto.nextInspection) }),
+      ...(dto.manufactureDate && { manufactureDate: new Date(dto.manufactureDate) }),
     });
   }
 
@@ -89,9 +97,12 @@ export class AssetsController {
     @CurrentUser() user: JwtPayload,
   ) {
     return this.assetsService.update(id, user.stationId!, {
-      ...dto,
-      lastInspection: dto.lastInspection ? new Date(dto.lastInspection) : undefined,
-      nextInspection: dto.nextInspection ? new Date(dto.nextInspection) : undefined,
+      ...(dto.name !== undefined && { name: dto.name }),
+      ...(dto.status !== undefined && { status: dto.status }),
+      ...(dto.notes !== undefined && { notes: dto.notes }),
+      ...(dto.mileage !== undefined && { mileage: dto.mileage }),
+      ...(dto.lastInspection && { lastInspection: new Date(dto.lastInspection) }),
+      ...(dto.nextInspection && { nextInspection: new Date(dto.nextInspection) }),
     });
   }
 

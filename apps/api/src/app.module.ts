@@ -6,6 +6,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { StationsModule } from './modules/stations/stations.module';
 import { ShiftsModule } from './modules/shifts/shifts.module';
+import { VoiceLogsModule } from './modules/voice-logs/voice-logs.module';
 import { MemosModule } from './modules/memos/memos.module';
 import { AssetsModule } from './modules/assets/assets.module';
 import { AuditModule } from './modules/audit/audit.module';
@@ -38,6 +39,7 @@ import { AuditInterceptor } from './common/interceptors/audit.interceptor';
     UsersModule,
     StationsModule,
     ShiftsModule,
+    VoiceLogsModule,
     MemosModule,
     AssetsModule,
     AuditModule,

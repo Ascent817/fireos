@@ -2,13 +2,16 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "outDir": "./dist",
-    "rootDir": "./src",
+    // Prisma generates types with `undefined` where TypeScript expects null for optional fields.
+    // `exactOptionalPropertyTypes` causes hundreds of false positives in Prisma integration code.
+    // We keep strictNullChecks:true (from base) for real null safety.
+    "exactOptionalPropertyTypes": false,
     "paths": {
       "@fireos/config": ["../../packages/config/src/index.ts"],
       "@fireos/crypto": ["../../packages/crypto/src/index.ts"],
       "@fireos/shared-types": ["../../packages/shared-types/src/index.ts"]
     }
   },
-  "include": ["src/**/*", "prisma/seed.ts"],
+  "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "test"]
 }

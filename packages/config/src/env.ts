@@ -39,6 +39,10 @@ export const apiEnvSchema = z.object({
       message: 'DEEPGRAM_API_KEY is required outside of test environments',
     }),
 
+  // Audio storage — local filesystem path for uploaded voice recordings
+  // Production: replace with S3 bucket config
+  AUDIO_STORAGE_PATH: z.string().default('/tmp/fireos-audio'),
+
   // CORS
   CORS_ORIGINS: z.string().default('http://localhost:3000'),
 

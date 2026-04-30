@@ -59,7 +59,7 @@ export class AuditInterceptor implements NestInterceptor {
           resource,
           resourceId,
           ipAddress: this.getClientIp(request),
-          userAgent: request.headers['user-agent'] ?? null,
+          userAgent: (request.headers['user-agent'] as string | undefined) ?? null,
           sessionId: actor?.sessionId ?? null,
           success: true,
           details: { durationMs: Date.now() - startTime },
@@ -72,7 +72,7 @@ export class AuditInterceptor implements NestInterceptor {
           resource,
           resourceId,
           ipAddress: this.getClientIp(request),
-          userAgent: request.headers['user-agent'] ?? null,
+          userAgent: (request.headers['user-agent'] as string | undefined) ?? null,
           sessionId: actor?.sessionId ?? null,
           success: false,
           details: {
@@ -112,7 +112,7 @@ export class AuditInterceptor implements NestInterceptor {
     // Trust X-Forwarded-For only if behind a known proxy; for MVP, use remoteAddress
     const forwarded = request.headers['x-forwarded-for'];
     if (typeof forwarded === 'string') {
-      return forwarded.split(',')[0]?.trim() ?? null;
+      return forwarded.split(',').at(0)?.trim() ?? null;
     }
     return request.socket?.remoteAddress ?? null;
   }
@@ -131,7 +131,7 @@ export class AuditInterceptor implements NestInterceptor {
     userAgent: string | null;
     sessionId: string | null;
     success: boolean;
-    details: Record<string, unknown>;
+    details: Record<string, string | number | boolean | null>;
   }): void {
     // Fire-and-forget — audit failure must never break the response flow
     this.prisma.auditEvent
@@ -145,7 +145,8 @@ export class AuditInterceptor implements NestInterceptor {
           userAgent: data.userAgent,
           sessionId: data.sessionId ?? undefined,
           success: data.success,
-          details: data.details,
+          // Cast to satisfy Prisma's InputJsonValue — we control the shape
+          details: data.details as Record<string, string | number | boolean | null>,
         },
       })
       .catch((err: unknown) => {

@@ -43,7 +43,8 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     body: body !== undefined ? JSON.stringify(body) : undefined,
     next: {
       revalidate: revalidate ?? 0, // Default: no cache (always fresh for safety data)
-      tags,
+      // exactOptionalPropertyTypes: only include `tags` key when value is defined
+      ...(tags !== undefined && { tags }),
     },
   });
 
@@ -71,7 +72,12 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 
 export const authApi = {
   login: (email: string, password: string) =>
-    request<{ sessionToken: string; requiresMfa: boolean }>('/auth/login', {
+    request<{
+      sessionToken: string;
+      requiresMfa: boolean;
+      /** Only present when MFA is not configured (dev/initial-setup) */
+      tokens?: { accessToken: string; refreshToken: string; expiresIn: number };
+    }>('/auth/login', {
       method: 'POST',
       body: { email, password },
     }),
@@ -156,4 +162,65 @@ export const assetsApi = {
       nextInspection: string | null;
       nfpaStandard: string | null;
     }>>('/assets/expiring', { token, revalidate: 3600 }),
+};
+
+// =============================================================================
+// Voice Logs
+// =============================================================================
+
+export interface VoiceLogListItem {
+  id: string;
+  category: string;
+  priority: string;
+  status: string;
+  redactedTranscript: string | null;
+  editedTranscript: string | null;
+  phiDetected: boolean;
+  audioDurationSec: number | null;
+  confirmedAt: string | null;
+  recordedAt: string;
+  user: { id: string; firstName: string; lastName: string; badgeNumber: string | null };
+  apparatus: { id: string; unitDesignator: string } | null;
+}
+
+export interface VoiceLogDetail extends VoiceLogListItem {
+  /** Only populated for ADMIN+ — decrypted raw transcript */
+  rawTranscript?: string;
+  confidence: number | null;
+  audioFormat: string | null;
+  metadata: Record<string, unknown> | null;
+}
+
+export const voiceLogsApi = {
+  /**
+   * Fetch a list of voice logs for the current station.
+   * Note: This API is consumed from server components via the BFF — the token
+   * is injected from the HttpOnly cookie. Client components use the BFF directly.
+   */
+  list: (
+    token: string,
+    params?: { status?: string; category?: string; search?: string },
+  ) => {
+    const qs = new URLSearchParams(params as Record<string, string>).toString();
+    return request<{ data: VoiceLogListItem[]; meta: { total: number; hasNextPage: boolean } }>(
+      `/voice-logs${qs ? `?${qs}` : ''}`,
+      { token, revalidate: 0 },
+    );
+  },
+
+  get: (id: string, token: string) =>
+    request<VoiceLogDetail>(`/voice-logs/${id}`, { token, revalidate: 0 }),
+
+  confirm: (id: string, token: string, editedTranscript?: string) =>
+    request<{ id: string; status: string; confirmedAt: string }>(
+      `/voice-logs/${id}/confirm`,
+      {
+        method: 'PATCH',
+        token,
+        body: editedTranscript !== undefined ? { editedTranscript } : {},
+      },
+    ),
+
+  remove: (id: string, token: string) =>
+    request<{ success: boolean }>(`/voice-logs/${id}`, { method: 'DELETE', token }),
 };

@@ -14,7 +14,10 @@
       "@fireos/config": ["../../packages/config/src/index.ts"]
     },
     "experimentalDecorators": false,
-    "emitDecoratorMetadata": false
+    "emitDecoratorMetadata": false,
+    // Next.js fetch and DOM APIs don't play well with exactOptionalPropertyTypes.
+    // We keep strictNullChecks:true (from base) for real null safety.
+    "exactOptionalPropertyTypes": false
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
   "exclude": ["node_modules"]

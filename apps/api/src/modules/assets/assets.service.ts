@@ -57,7 +57,7 @@ export class AssetsService {
 
   async create(stationId: string, data: CreateAssetData) {
     // Calculate NFPA 1851 retirement date for PPE (10-year maximum service life)
-    let retirementDate: Date | undefined;
+    let retirementDate: Date | null = null;
     if (data.type === AssetType.PPE && data.manufactureDate) {
       retirementDate = new Date(data.manufactureDate);
       retirementDate.setFullYear(retirementDate.getFullYear() + PPE_MAX_SERVICE_LIFE_YEARS);
@@ -66,7 +66,19 @@ export class AssetsService {
     return this.prisma.asset.create({
       data: {
         stationId,
-        ...data,
+        name: data.name,
+        type: data.type,
+        serialNumber: data.serialNumber ?? null,
+        manufacturer: data.manufacturer ?? null,
+        modelNumber: data.modelNumber ?? null,
+        apparatusId: data.apparatusId ?? null,
+        purchaseDate: data.purchaseDate ?? null,
+        warrantyExpiry: data.warrantyExpiry ?? null,
+        lastInspection: data.lastInspection ?? null,
+        nextInspection: data.nextInspection ?? null,
+        nfpaStandard: data.nfpaStandard ?? null,
+        notes: data.notes ?? null,
+        manufactureDate: data.manufactureDate ?? null,
         retirementDate,
       },
     });
